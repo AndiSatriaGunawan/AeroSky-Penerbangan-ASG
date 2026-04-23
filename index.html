@@ -1346,7 +1346,7 @@
         </section>
 
         <div class="container search-section">
-            <h2 class="section-title">✈️ Popular Destination</h2>
+            <h2 class="section-title">Popular Destination</h2>
             <div class="flight-card">
                 <div class="trip-type">
                     <span class="trip-option active" data-trip="round">Round Trip</span>
@@ -1409,7 +1409,7 @@
         </div>
 
         <div class="container">
-            <h2 class="section-title">Destinasi Pilihan ✨</h2>
+            <h2 class="section-title">Destinasi Pilihan</h2>
             <div class="destinasi-grid">
                 <div class="dest-card"><div class="dest-img"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&h=200&fit=crop" alt="Bali"></div><div class="dest-info"><h3>Bali</h3><div class="price">Mulai dari IDR 1.200.000</div><button class="lihat-promo">Lihat Promo <i class="fas fa-chevron-right"></i></button></div></div>
                 <div class="dest-card"><div class="dest-img"><img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400&h=200&fit=crop" alt="Tokyo"></div><div class="dest-info"><h3>Tokyo</h3><div class="price">Mulai dari IDR 3.450.000</div><button class="lihat-promo">Lihat Promo <i class="fas fa-chevron-right"></i></button></div></div>
@@ -1428,7 +1428,7 @@
         </div>
 
         <div class="container">
-            <h2 class="section-title">Penawaran Special 🔥</h2>
+            <h2 class="section-title">Penawaran Special</h2>
             <div class="promo-dua">
                 <div class="promo-card">
                     <i class="fas fa-percent" style="font-size:2rem; color:#D97706;"></i>
@@ -1675,7 +1675,7 @@
                 bookings.push(newBooking);
                 saveBookings();
                 activePromoCode = null;
-                alert(`✅ Booking berhasil!\nKode Booking: ${newBooking.bookingCode}\nTotal: IDR ${finalPrice.toLocaleString()}\n${promoApplied ? 'Promo ' + promoApplied + ' applied!' : ''}`);
+                alert(`Booking berhasil!\nKode Booking: ${newBooking.bookingCode}\nTotal: IDR ${finalPrice.toLocaleString()}\n${promoApplied ? 'Promo ' + promoApplied + ' applied!' : ''}`);
                 showPage('kelola');
             });
         });
@@ -1715,7 +1715,7 @@
                 const booking = bookings.find(b => b.bookingCode === code); 
                 if(booking) { 
                     const newDate = prompt('Masukkan tanggal baru (YYYY-MM-DD):', booking.date); 
-                    if(newDate) { booking.date = newDate; saveBookings(); alert(`✅ Jadwal berhasil diubah ke ${newDate}`); } 
+                    if(newDate) { booking.date = newDate; saveBookings(); alert(`Jadwal berhasil diubah ke ${newDate}`); } 
                 } 
             });
         });
@@ -1732,7 +1732,7 @@
             btn.addEventListener('click', () => { 
                 const code = btn.getAttribute('data-code'); 
                 const booking = bookings.find(b => b.bookingCode === code); 
-                if(booking) { alert(`🖨️ Mencetak tiket:\nKode: ${booking.bookingCode}\nRute: ${booking.route}\nNama: ${booking.passengerName}\nTerima kasih!`); } 
+                if(booking) { alert(`Mencetak tiket:\nKode: ${booking.bookingCode}\nRute: ${booking.route}\nNama: ${booking.passengerName}\nTerima kasih!`); } 
             });
         });
     }
@@ -1802,7 +1802,7 @@
                                         const baggageOpt = document.querySelector('.baggage-option.selected');
                                         if(baggageOpt) currentCheckinBooking.baggage = baggageOpt.querySelector('span:first-child').innerText;
                                         saveBookings();
-                                        alert(`✅ Check-in berhasil!\nKode: ${currentCheckinBooking.bookingCode}\nKursi: ${selectedSeatForCheckin}\nSelamat terbang!`);
+                                        alert(`Check-in berhasil!\nKode: ${currentCheckinBooking.bookingCode}\nKursi: ${selectedSeatForCheckin}\nSelamat terbang!`);
                                         document.getElementById('checkinSummary').style.display = 'none';
                                         document.getElementById('checkinCode').value = '';
                                         document.getElementById('checkinName').value = '';
@@ -1873,7 +1873,7 @@
         const ke = document.getElementById('keInput').value;
         const tgl = document.getElementById('tglBerangkat').value;
         if(!tgl) { alert('Pilih tanggal keberangkatan'); return; }
-        alert(`🔍 Menampilkan penerbangan dari ${dari} ke ${ke} pada ${tgl}`);
+        alert(`Menampilkan penerbangan dari ${dari} ke ${ke} pada ${tgl}`);
         showPage('penerbangan');
     });
     
@@ -1882,23 +1882,23 @@
         btn.addEventListener('click', () => {
             const promoCode = btn.getAttribute('data-promo');
             activePromoCode = promoCode;
-            alert(`✅ Promo ${promoCode} telah diaktifkan! Gunakan saat booking penerbangan di halaman Beranda atau Penerbangan.`);
+            alert(`Promo ${promoCode} telah diaktifkan! Gunakan saat booking penerbangan di halaman Beranda atau Penerbangan.`);
             showPage('beranda');
         });
     });
     document.querySelectorAll('.promo-apply, .detail-link').forEach(link => {
         link.addEventListener('click', () => {
             const promoCode = link.getAttribute('data-promo');
-            if(promoCode) { activePromoCode = promoCode; alert(`✅ Promo ${promoCode} telah diaktifkan!`); showPage('beranda'); }
-            else alert('💎 Detail promo tersedia: Periode terbatas, syarat & ketentuan berlaku.');
+            if(promoCode) { activePromoCode = promoCode; alert(`Promo ${promoCode} telah diaktifkan!`); showPage('beranda'); }
+            else alert('Detail promo tersedia: Periode terbatas, syarat & ketentuan berlaku.');
         });
     });
-    document.querySelectorAll('.lihat-promo').forEach(btn => btn.addEventListener('click',()=>alert('🎟️ Promo spesial! Hubungi CS.')));
+    document.querySelectorAll('.lihat-promo').forEach(btn => btn.addEventListener('click',()=>alert('Promo spesial! Hubungi CS.')));
     
     // ==================== SEARCH BOOKING ====================
     document.getElementById('searchBookingBtn')?.addEventListener('click', () => {
         const keyword = document.getElementById('searchBookingInput').value;
-        if(keyword) alert(`🔍 Menampilkan booking dengan kata kunci: "${keyword}"`);
+        if(keyword) alert(`Menampilkan booking dengan kata kunci: "${keyword}"`);
         else alert('Masukkan kode booking atau nama pemesan');
     });
     
@@ -1910,7 +1910,7 @@
         const result = checkinByCode(code, name);
         if(!result.success) { alert(result.message); return; }
         currentCheckinBooking = result.booking;
-        alert(`✅ Booking ditemukan!\nRute: ${currentCheckinBooking.route}\nSilakan pilih kursi dan bagasi.`);
+        alert(`Booking ditemukan!\nRute: ${currentCheckinBooking.route}\nSilakan pilih kursi dan bagasi.`);
         document.getElementById('checkinSummary').style.display = 'block';
         document.getElementById('summaryContent').innerHTML = `<p><i class="fas fa-check-circle"></i> Booking: ${currentCheckinBooking.bookingCode}</p><p><i class="fas fa-plane"></i> ${currentCheckinBooking.route}</p><p>Silakan pilih kursi di samping</p>`;
         generateSeatMap();
@@ -1962,7 +1962,7 @@
     cekBtn?.addEventListener('click', () => {
         const kode = document.getElementById('bookingCode').value;
         if(kode.trim() === '') alert('Masukkan kode booking');
-        else alert(`✅ Booking dengan kode ${kode} ditemukan.`);
+        else alert(`Booking dengan kode ${kode} ditemukan.`);
         if(modal) modal.style.display = 'none';
     });
     window.addEventListener('click', (e) => { if(e.target === modal && modal) modal.style.display = 'none'; });
